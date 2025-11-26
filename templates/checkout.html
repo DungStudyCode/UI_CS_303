@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="checkout-body">
+
+<div class="checkout-container">
+
+    <h2 class="checkout-title">Thông tin đặt hàng</h2>
+
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="checkout-form">
+
+        <label>Họ và tên</label>
+        <input type="text" name="name">
+
+        <label>Số điện thoại</label>
+        <input type="text" name="phone">
+
+        <label>Địa chỉ</label>
+        <input type="text" name="address">
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>Mã giảm giá</label>
+        <input type="text" name="voucher">
+
+        <button class="btn-login">Hoàn tất đặt hàng</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

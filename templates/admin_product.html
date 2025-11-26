@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – Thêm sản phẩm</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8; /* Màu nền xám nhẹ */
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        /* Căn giữa container */
+        .admin-body {
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .admin-container {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+        }
+
+        /* --- FORM LAYOUT (Flexbox) --- */
+        .admin-form {
+            display: flex;
+            gap: 15px; /* Khoảng cách giữa các phần tử */
+            align-items: flex-end; /* Căn chỉnh các phần tử xuống cuối hàng */
+        }
+        
+        /* Cấu hình các input group */
+        .admin-form label, .admin-form input {
+            display: block;
+            flex-shrink: 0;
+        }
+        
+        /* Định dạng riêng cho mỗi trường input */
+        .admin-form > *:not(button) {
+            flex-grow: 1; /* Cho phép các trường input giãn nở */
+            min-width: 120px; /* Đảm bảo chiều rộng tối thiểu */
+        }
+        
+        .admin-form label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .admin-form input {
+            width: 100%; /* Đảm bảo input chiếm hết chiều rộng của vùng được cấp */
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .admin-form input:focus {
+            border-color: #007bff; /* Màu xanh dương tiêu chuẩn Admin */
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        /* Button Thêm sản phẩm */
+        .btn-submit {
+            padding: 10px 20px;
+            background-color: #1abc9c; /* Màu xanh lá nổi bật cho thêm mới */
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            height: 40px; /* Căn chỉnh chiều cao bằng input */
+        }
+
+        .btn-submit:hover {
+            background-color: #16a085;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .admin-form {
+                flex-direction: column; /* Chuyển thành 1 cột trên mobile */
+                align-items: stretch;
+            }
+            /* Cấu hình lại các phần tử trên mobile */
+            .admin-form > *:not(button) {
+                flex-grow: 0;
+                min-width: auto;
+                margin-bottom: 15px;
+            }
+            .btn-submit {
+                width: 100%;
+            }
+            .admin-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-body">
+
+<div class="admin-container">
+
+    <h2 class="admin-title">Thêm sản phẩm mới</h2>
+
+    <form method="POST" class="admin-form">
+        
+        <div>
+            <label for="name">Tên sản phẩm</label>
+            <input type="text" id="name" name="name">
+        </div>
+
+        <div>
+            <label for="sku">SKU</label>
+            <input type="text" id="sku" name="sku">
+        </div>
+
+        <div>
+            <label for="price">Giá bán</label>
+            <input type="text" id="price" name="price">
+        </div>
+
+        <button class="btn-submit">Thêm sản phẩm</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

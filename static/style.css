@@ -1,0 +1,173 @@
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f6f6f6;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px 40px;
+}
+
+.left-box {
+    width: 50%;
+    padding: 20px 60px;
+}
+
+.right-box {
+    width: 50%;
+    background: white;
+    padding: 60px;
+    border-radius: 12px;
+}
+
+.brands {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.title-big {
+    font-size: 28px;
+    margin: 20px 0 5px;
+    font-weight: 700;
+}
+
+.sub-title {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.benefit-box {
+    padding: 25px;
+    border: 3px solid #d70018;
+    border-radius: 25px;
+    background: white;
+}
+
+.benefit-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.benefit-box ul li {
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.text-red {
+    color: #d70018;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mascot {
+    margin-top: 35px;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.login-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #dcdcdc;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: #d70018;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #0a53be;
+    text-decoration: none;
+}
+
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.divider span {
+    background: white;
+    padding: 0 12px;
+    color: #888;
+}
+
+.social-login {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    background: white;
+}
+
+.social-btn img {
+    width: 22px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.bottom-text {
+    text-align: center;
+    font-size: 15px;
+}
+
+.small {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    color: #555;
+}
+
+.flash {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.flash-error { background: #ffd4d4; color:#900; }
+.flash-success { background: #d4ffd4; color:#0a7a0a; }

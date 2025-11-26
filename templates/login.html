@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập SMEMBER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* --- LAYOUT --- */
+        .login-body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-container {
+            display: flex;
+            width: 1000px;
+            max-width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        /* --- LEFT SIDE --- */
+        .left-box {
+            width: 50%;
+            background-color: #ffebeb;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .brands { margin-bottom: 24px; display: flex; gap: 15px; align-items: center; }
+        /* Fix ảnh không bị méo */
+        .brands img { object-fit: contain; }
+        
+        .title-big { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: #000; }
+        .sub-title { color: #666; margin-bottom: 24px; font-size: 15px; }
+        
+        .benefit-box ul { list-style: none; margin-bottom: 20px; }
+        .benefit-box ul li { position: relative; padding-left: 24px; margin-bottom: 12px; color: #444; }
+        .benefit-box ul li::before { content: "✔"; color: #D70018; position: absolute; left: 0; top: 0; font-weight: bold; }
+        
+        .mascot { margin-top: auto; align-self: center; max-width: 100%; height: auto; }
+        .text-red { color: #D70018 !important; text-decoration: none; font-weight: 600; }
+
+        /* --- RIGHT SIDE --- */
+        .right-box {
+            width: 50%;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+        .form-title { font-size: 26px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+        
+        .login-form label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; }
+        .login-form input {
+            width: 100%; padding: 12px 15px; margin-bottom: 16px;
+            border: 1px solid #ddd; border-radius: 8px;
+            font-size: 14px; outline: none; transition: 0.2s;
+        }
+        .login-form input:focus { border-color: #D70018; box-shadow: 0 0 0 3px rgba(215, 0, 24, 0.1); }
+        
+        .btn-login {
+            width: 100%; padding: 14px; background-color: #D70018; color: #fff;
+            border: none; border-radius: 8px; font-size: 16px; font-weight: 700;
+            cursor: pointer; margin-top: 10px;
+        }
+        .btn-login:hover { background-color: #b30014; }
+        
+        .forgot { display: block; text-align: right; margin-top: 12px; color: #666; text-decoration: none; font-size: 13px; }
+        
+        .divider { position: relative; text-align: center; margin: 24px 0; }
+        .divider::before { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #eee; }
+        .divider span { background: #fff; padding: 0 10px; color: #888; position: relative; font-size: 13px; }
+        
+        .social-login { display: flex; gap: 15px; margin-bottom: 24px; }
+        .social-btn {
+            flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+            cursor: pointer; font-weight: 500; background: #fff;
+        }
+        .social-btn img { width: 20px; height: 20px; }
+        
+        .bottom-text { text-align: center; margin-bottom: 20px; }
+        .small { text-align: center; font-size: 12px; color: #777; line-height: 1.6; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .login-container { flex-direction: column; width: 100%; margin: 10px; }
+            .left-box { display: none; }
+            .right-box { width: 100%; padding: 30px 20px; }
+        }
+    </style>
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+
+    <div class="left-box">
+        
+
+        <h2 class="title-big">
+            Nhập hội khách hàng thành viên <span style="color:#D70018">SMEMBER</span>
+        </h2>
+        <p class="sub-title">Để không bỏ lỡ các ưu đãi hấp dẫn từ CellphoneS</p>
+
+        <div class="benefit-box">
+            <ul>
+                <li><b>Chiết khấu đến 5%</b> khi mua các sản phẩm tại CellphoneS</li>
+                <li><b>Miễn phí giao hàng</b> cho thành viên SMEM, SVIP từ 300.000đ</li>
+                <li><b>Voucher sinh nhật đến 500.000đ</b> cho khách thành viên</li>
+                <li><b>Thu cũ đổi mới trợ giá đến 1 triệu</b></li>
+                <li><b>Thăng hạng nhận voucher 300.000đ</b></li>
+                <li><b>Ưu đãi S-Student/S-Teacher thêm 10%</b></li>
+            </ul>
+
+            <a href="#" class="text-red">Xem chi tiết chính sách ưu đãi Smember</a>
+        </div>
+
+        
+    </div>
+
+    <div class="right-box">
+
+        <h2 class="form-title">Đăng nhập SMEMBER</h2>
+
+        <form action="" method="POST" class="login-form">
+
+            <label>Số điện thoại</label>
+            <input type="text" name="phone" placeholder="Nhập số điện thoại của bạn" required>
+
+            <label>Mật khẩu</label>
+            <div class="password-wrapper">
+                <input type="password" name="password" placeholder="Nhập mật khẩu của bạn" required>
+            </div>
+
+            <button class="btn-login">Đăng nhập</button>
+
+            <a href="#" class="forgot">Quên mật khẩu?</a>
+
+            <div class="divider">
+                <span>Hoặc đăng nhập bằng</span>
+            </div>
+
+            <div class="social-login">
+                <div class="social-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Google
+                </div>
+                <div class="social-btn">
+                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/01/Logo-Zalo-Arc.png" alt="Zalo">
+                    Zalo
+                </div>
+            </div>
+
+            <p class="bottom-text">
+                Bạn chưa có tài khoản?
+                <a href="#" class="text-red">Đăng ký ngay</a>
+            </p>
+
+            <p class="small">
+                Mua sắm, sửa chữa tại<br>
+                <span class="text-red">cellphones.com.vn</span> và <span class="text-red">dienthoaivui.com.vn</span>
+            </p>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

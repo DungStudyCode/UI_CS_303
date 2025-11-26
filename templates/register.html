@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký SMEMBER</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8; /* Màu nền xám nhẹ */
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .text-red {
+            color: #D70018 !important;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .text-red:hover {
+            text-decoration: underline;
+        }
+
+        /* --- REGISTER BOX --- */
+        .register-box {
+            width: 500px;
+            max-width: 90%;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* --- FORM LAYOUT (Grid cho 2 cột) --- */
+        .register-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Chia form thành 2 cột */
+            gap: 15px; /* Khoảng cách giữa các ô */
+        }
+        
+        /* Cấu hình các trường để chiếm hết chiều rộng 2 cột nếu cần */
+        .register-form .full-width {
+            grid-column: 1 / 3;
+        }
+        
+        /* Đặt các label và input vào div wrapper */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        .register-form label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .register-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .register-form input:focus {
+            border-color: #D70018;
+            box-shadow: 0 0 0 3px rgba(215, 0, 24, 0.1);
+        }
+
+        /* Button Đăng ký */
+        .btn-register {
+            grid-column: 1 / 3; /* Chiếm hết 2 cột */
+            width: 100%;
+            padding: 14px;
+            background-color: #D70018;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn-register:hover {
+            background-color: #b30014;
+        }
+        
+        /* Link Đăng nhập */
+        .bottom-text {
+            grid-column: 1 / 3;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        /* --- RESPONSIVE --- */
+        @media (max-width: 550px) {
+            .register-box {
+                padding: 25px;
+            }
+            .register-form {
+                grid-template-columns: 1fr; /* Chỉ còn 1 cột trên mobile */
+            }
+            .register-form .full-width, .btn-register, .bottom-text {
+                grid-column: 1 / 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2 class="form-title">Đăng ký tài khoản SMEMBER</h2>
+
+    <form method="POST" class="register-form">
+
+        <div class="input-group">
+            <label for="username">Họ và tên</label>
+            <input type="text" id="username" name="username" placeholder="Nhập họ tên của bạn" required>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Nhập email của bạn" required>
+        </div>
+
+        <div class="input-group full-width">
+            <label for="phone">Số điện thoại</label>
+            <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" placeholder="Tối thiểu 8 ký tự" minlength="8" required>
+        </div>
+
+        <div class="input-group">
+            <label for="confirm_password">Xác nhận mật khẩu</label>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Nhập lại mật khẩu" required>
+        </div>
+
+        <button class="btn-register">Đăng ký</button>
+
+        <p class="bottom-text">
+            Bạn đã có tài khoản?
+            <a href="#" class="text-red">Đăng nhập ngay</a>
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

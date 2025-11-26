@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo doanh thu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Áp dụng font Inter cho toàn bộ trang */
+        body {
+            font-family: 'Inter', sans-serif !important; 
+            background-color: #f4f6f8;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Căn giữa container */
+        .report-body {
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .report-container {
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .report-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* --- TABLE STYLING --- */
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .report-table thead th {
+            background-color: #007bff; /* Màu xanh dương */
+            color: #fff;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .report-table thead tr {
+            background-color: #007bff;
+        }
+
+        .report-table tbody td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        /* Căn chỉnh cột Tổng tiền sang phải */
+        .report-table tbody tr td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: #D70018; 
+        }
+        
+        /* Tô màu xen kẽ */
+        .report-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .report-table tbody tr:hover {
+            background-color: #eef7ff;
+        }
+    </style>
+</head>
+
+<body class="report-body">
+
+<div class="report-container">
+
+    <h2 class="report-title">Báo cáo doanh thu</h2>
+
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Ngày</th>
+                <th>Tổng tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            {% for item in data %}
+            <tr>
+                <td>{{ item.order_id }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ "{:,}".format(item.total) }} đ</td>
+            </tr>
+            {% endfor %}
+            
+            <tr><td>#1004</td><td>2025-11-26</td><td>12,000,000 đ</td></tr>
+            <tr><td>#1005</td><td>2025-11-25</td><td>5,800,000 đ</td></tr>
+            
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
